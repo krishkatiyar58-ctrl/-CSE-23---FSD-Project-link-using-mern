@@ -105,7 +105,7 @@ docker run -p 5000:5000 -e MONGO_URI="YOUR_MONGODB_URI" mern-sms
 1. Create a new empty repository on GitHub (e.g., `mern-student-management-system`).
 2. Push this project:
    ```bash
-   git remote add origin https://github.com/krishkatiyar58-ctrl/mern-student-management-system.git
+   git remote add origin https://github.com/krishkatiyar58-ctrl/-CSE-23---FSD-Project-link-using-mern.git
    git push -u origin main
    ```
 
