@@ -6,6 +6,7 @@ A full-stack **Campus & Student Management System** built with **MongoDB, Expres
 - **Name:** Krish Katiyar
 - **Section:** CSE-23
 - **Course:** B. Tech (Semester III) — FSD Workshop-I (`25VA351`)
+- **Live Demo (Vercel):** https://campus-sms-mern.vercel.app
 - **Repository:** https://github.com/krishkatiyar58-ctrl/-CSE-23---FSD-Project-link-using-mern
 
 ---
