@@ -1,22 +1,34 @@
 const mongoose = require("mongoose");
 
+let connectionPromise = null;
+
 const connectDB = async () => {
+  if (mongoose.connection.readyState === 1) {
+    return true;
+  }
+
   const mongoUri = process.env.MONGO_URI;
   if (!mongoUri) {
-    console.warn("Warning: MONGO_URI is not set. Database routes will return 503 until configured.");
     return false;
   }
 
-  try {
-    const conn = await mongoose.connect(mongoUri, {
-      serverSelectionTimeoutMS: 5000,
-    });
-    console.log(`MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
-    return true;
-  } catch (error) {
-    console.error("MongoDB connection error:", error.message);
-    return false;
+  if (!connectionPromise) {
+    connectionPromise = mongoose
+      .connect(mongoUri, {
+        serverSelectionTimeoutMS: 5000,
+      })
+      .then((conn) => {
+        console.log(`MongoDB connected: ${conn.connection.host}/${conn.connection.name}`);
+        return true;
+      })
+      .catch((error) => {
+        console.error("MongoDB connection error:", error.message);
+        connectionPromise = null;
+        return false;
+      });
   }
+
+  return connectionPromise;
 };
 
 module.exports = connectDB;

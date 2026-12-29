@@ -20,7 +20,15 @@ app.use(express.urlencoded({ extended: true }));
 app.use(requestLogger);
 app.use(attachUser);
 
-// Health check endpoint (used by Render and UI status badge)
+// Ensure MongoDB connection is initialized on serverless invocations
+app.use("/api", async (_req, _res, next) => {
+  if (process.env.MONGO_URI && mongoose.connection.readyState === 0) {
+    await connectDB();
+  }
+  next();
+});
+
+// Health check endpoint (used by Render, Vercel, and UI status badge)
 app.get("/api/health", (req, res) => {
   res.status(200).json({
     status: "ok",
