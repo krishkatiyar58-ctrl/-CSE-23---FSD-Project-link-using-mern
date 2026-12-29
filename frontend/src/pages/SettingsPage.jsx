@@ -55,7 +55,12 @@ export default function SettingsPage() {
           </div>
           <div className="detail-grid compact">
             <div><span>API Status</span><Badge tone={dbHealth.status === "ok" ? "success" : "danger"}>{dbHealth.status}</Badge></div>
-            <div><span>MongoDB</span><Badge tone={dbHealth.db === "connected" ? "success" : "danger"}>{dbHealth.db}</Badge></div>
+            <div>
+              <span>MongoDB</span>
+              <Badge tone={dbHealth.db === "connected" ? "success" : dbHealth.db === "demo" ? "warning" : "danger"}>
+                {dbHealth.db === "demo" ? "demo (in-memory)" : dbHealth.db}
+              </Badge>
+            </div>
             <div><span>API Version</span><strong>v{dbHealth.version}</strong></div>
             <div><span>Node.js Runtime</span><strong>{dbHealth.nodeVersion || "—"}</strong></div>
             <div><span>Uptime</span><strong>{dbHealth.uptimeSeconds}s</strong></div>

@@ -29,7 +29,7 @@ const PAGE_COMPONENTS = {
 };
 
 function Shell() {
-  const { activePage, toasts, dismissToast } = useApp();
+  const { activePage, toasts, dismissToast, dbHealth } = useApp();
   const ActiveComponent = PAGE_COMPONENTS[activePage] || DashboardPage;
 
   return (
@@ -38,6 +38,11 @@ function Shell() {
       <div className="app-main">
         <Topbar />
         <main className="app-content">
+          {dbHealth.db === "demo" && (
+            <div className="demo-banner" role="note">
+              <strong>Demo Mode (In-Memory):</strong> Showing live interactive sample data. Add <code>MONGO_URI</code> in Vercel Environment Variables to switch to persistent MongoDB storage.
+            </div>
+          )}
           <ActiveComponent />
         </main>
         <footer className="app-footer">

@@ -78,11 +78,15 @@ export default function Sidebar() {
               <div className="health-title">
                 {dbHealth.db === "connected"
                   ? "MongoDB Online"
-                  : dbHealth.db === "checking"
-                    ? "Checking DB..."
-                    : "DB Disconnected"}
+                  : dbHealth.db === "demo"
+                    ? "Demo Mode Active"
+                    : dbHealth.db === "checking"
+                      ? "Checking DB..."
+                      : "DB Disconnected"}
               </div>
-              <div className="health-meta">API v{dbHealth.version}</div>
+              <div className="health-meta">
+                {dbHealth.db === "demo" ? "In-Memory • API v" : "API v"}{dbHealth.version}
+              </div>
             </div>
           </div>
         </div>

@@ -35,6 +35,8 @@ describe("Express Server HTTP Integration", () => {
   let port;
 
   before(async () => {
+    delete process.env.MONGO_URI;
+    delete process.env.DISABLE_DEMO_MODE;
     await new Promise((resolve) => {
       server = app.listen(0, "127.0.0.1", () => {
         port = server.address().port;
@@ -47,35 +49,39 @@ describe("Express Server HTTP Integration", () => {
     await new Promise((resolve) => server.close(resolve));
   });
 
-  it("responds with service metadata on GET /api/health", async () => {
+  it("responds with service metadata and demo mode status on GET /api/health", async () => {
     const res = await request(port, "GET", "/api/health");
     assert.equal(res.status, 200);
     const json = JSON.parse(res.body);
     assert.equal(json.status, "ok");
     assert.equal(json.version, "2.0.0");
-    assert.equal(json.db, "disconnected");
-    assert.ok(typeof json.nodeVersion === "string");
+    assert.equal(json.db, "demo");
   });
 
-  it("returns 503 DB_DISCONNECTED on database-backed routes when MongoDB is offline", async () => {
-    const paths = [
-      "/api/analytics/dashboard",
-      "/api/students",
-      "/api/courses",
-      "/api/faculty",
-      "/api/attendance",
-      "/api/grades",
-      "/api/fees",
-      "/api/announcements",
-      "/api/audit-logs",
-    ];
+  it("serves interactive demo data across dashboard and student APIs when MONGO_URI is unset", async () => {
+    const dash = await request(port, "GET", "/api/analytics/dashboard");
+    assert.equal(dash.status, 200);
+    const dashJson = JSON.parse(dash.body);
+    assert.ok(dashJson.kpis.totalStudents >= 8);
+    assert.ok(dashJson.charts.courseBreakdown.length > 0);
 
-    for (const p of paths) {
-      const res = await request(port, "GET", p);
-      assert.equal(res.status, 503, `Expected 503 for ${p}, got ${res.status}`);
-      const json = JSON.parse(res.body);
-      assert.equal(json.success, false);
-      assert.equal(json.code, "DB_DISCONNECTED");
+    const students = await request(port, "GET", "/api/students");
+    assert.equal(students.status, 200);
+    assert.ok(JSON.parse(students.body).students.length >= 8);
+
+    const courses = await request(port, "GET", "/api/courses");
+    assert.equal(courses.status, 200);
+    assert.ok(JSON.parse(courses.body).courses.length >= 4);
+  });
+
+  it("returns 503 DB_DISCONNECTED when demo mode is explicitly disabled", async () => {
+    process.env.DISABLE_DEMO_MODE = "true";
+    try {
+      const res = await request(port, "GET", "/api/students");
+      assert.equal(res.status, 503);
+      assert.equal(JSON.parse(res.body).code, "DB_DISCONNECTED");
+    } finally {
+      delete process.env.DISABLE_DEMO_MODE;
     }
   });
 

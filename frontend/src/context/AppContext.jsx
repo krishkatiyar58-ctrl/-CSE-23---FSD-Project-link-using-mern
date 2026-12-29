@@ -61,7 +61,7 @@ export function AppProvider({ children }) {
       const data = await HealthAPI.check();
       setDbHealth({
         status: data.status || "ok",
-        db: data.db === "connected" ? "connected" : "disconnected",
+        db: data.db === "connected" ? "connected" : data.db === "demo" ? "demo" : "disconnected",
         version: data.version || "2.0.0",
         uptimeSeconds: data.uptimeSeconds || 0,
         nodeVersion: data.nodeVersion || "",

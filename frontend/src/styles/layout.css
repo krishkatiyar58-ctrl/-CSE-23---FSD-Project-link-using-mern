@@ -227,8 +227,22 @@
   text-align: center;
 }
 
-.mobile-only {
+.icon-btn.mobile-only {
   display: none;
+}
+
+.health-card.demo .dot {
+  background: #f59e0b;
+}
+
+.demo-banner {
+  background: var(--warning-soft);
+  color: var(--text);
+  border: 1px solid rgba(217, 119, 6, 0.35);
+  border-radius: 10px;
+  padding: 0.65rem 0.95rem;
+  font-size: 0.84rem;
+  margin-bottom: 1.1rem;
 }
 
 .sidebar-backdrop {
@@ -248,7 +262,7 @@
   .app-main {
     margin-left: 0;
   }
-  .mobile-only {
+  .icon-btn.mobile-only {
     display: inline-flex;
   }
   .app-content {
